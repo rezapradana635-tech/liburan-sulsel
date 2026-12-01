@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rekomendasi Liburan Sulawesi Selatan · Fuzzy Logic</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<small>Proyek Kecerdasan Buatan · Fuzzy Logic Mamdani</small>
+<h1>Mau liburan ke mana dari Sulawesi Selatan?</h1>
+<p>Masukkan anggaran dan jarak maksimal. Sistem menilai kecocokan tiap tempat wisata dengan logika fuzzy, lalu menampilkan peringkat, alasan, dan rute di peta.</p>
+</div></header>
+
+<div class="wrap">
+<div class="card form">
+<div><label for="ang">Anggaran per orang (Rp)</label><input id="ang" type="number" min="1" max="3000000" inputmode="numeric" value="300000" placeholder="contoh: 300000">
+<div class="pre"><button class="chip" data-a="100000">100rb</button><button class="chip" data-a="300000">300rb</button><button class="chip" data-a="500000">500rb</button><button class="chip" data-a="1000000">1 jt</button></div></div>
+<div><label for="jar">Jarak maksimal (km)</label><input id="jar" type="number" min="1" max="400" inputmode="numeric" value="100" placeholder="contoh: 100">
+<div class="pre"><button class="chip" data-j="30">30</button><button class="chip" data-j="100">100</button><button class="chip" data-j="200">200</button><button class="chip" data-j="350">350</button></div></div>
+<div><label for="dur">Lama liburan</label><select id="dur"><option value="1">1 hari (pulang-pergi)</option><option value="2">2 hari (1 malam)</option><option value="3">3 hari (2 malam)</option></select></div>
+<div><label for="org">Titik awal (di Makassar)</label><select id="org"></select><div id="cw" style="display:none;margin-top:6px"><input id="cl" placeholder="-5.1477, 119.4327"><div class="meta" style="font-size:11.5px;margin-top:4px">Di Google Maps: klik kanan lokasi Anda, lalu klik angka koordinat untuk menyalin.</div></div></div>
+<div><button class="btn" id="go">Cari rekomendasi →</button></div>
+</div>
+<div id="err" role="alert"></div>
+
+<div class="main">
+<section><h2 id="rt">Peringkat rekomendasi</h2><div id="list"></div></section>
+<section class="mapbox card">
+<h2>Peta rute & jarak</h2>
+<svg id="map" class="map" viewBox="0 0 560 440" role="img" aria-label="Peta skematis titik awal dan tujuan"></svg>
+<div class="det" id="det"></div>
+</section>
+</div>
+
+<div class="card" style="margin-bottom:22px"><h2>Proses fuzzy untuk tempat terpilih</h2><div class="meta" style="margin-bottom:10px">Garis kuning = nilai masukan tempat terpilih, titik = derajat keanggotaannya. Area kuning di grafik terakhir adalah hasil agregasi, garis hitam adalah centroid (skor akhir).</div><div id="vizc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px"></div><div id="rl" style="overflow-x:auto;margin-top:14px"></div></div>
+<div class="card" style="margin-bottom:22px"><h2>Pengujian skenario <span id="tsum" class="meta"></span></h2><div class="meta" style="margin-bottom:8px">Hasil yang diharapkan ditetapkan lebih dulu dari perhitungan manual, lalu dibandingkan dengan keluaran program secara langsung.</div><div style="overflow-x:auto"><table id="tt" style="width:100%;border-collapse:collapse;font-size:13px"></table></div></div>
+<p class="note"><b>Catatan:</b> hasil hanya saran awal, keputusan akhir tetap di tangan pengguna. Biaya adalah perkiraan per orang (transportasi, tiket, makan). Jarak dihitung dari koordinat titik awal ke tujuan dengan faktor jalan (≈ jarak tempuh); untuk pulau, jarak adalah jarak laut dengan kapal. Peta berupa peta skematis dari koordinat sehingga garis rute bukan jalur jalan; gunakan tombol Google Maps untuk rute sebenarnya.</p>
+</div>
+<footer>Reza Pradana Rahman &amp; Nurfajrina Syam · PTIK Universitas Negeri Makassar · 2026</footer>
+
+<script src="data.js"></script>
+<script src="fuzzy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
